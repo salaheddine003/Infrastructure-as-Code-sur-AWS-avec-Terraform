@@ -1,0 +1,11 @@
+# Copy this file to backend.s3.tf during TP2, after the bucket exists.
+# Terraform >= 1.11 supports use_lockfile.
+terraform {
+  backend "s3" {
+    bucket       = "novastream-tfstate-abbar-203433203390"
+    key          = "jour2/terraform.tfstate"
+    region       = "eu-west-3"
+    use_lockfile = true
+    encrypt      = true
+  }
+}
